@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Semmai Harvest</title>
+<meta name="description" content="Farm-to-doorstep produce from the Cauvery delta, told as a story in chapters." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@300;400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" />
+
+<style>
+/* ─── tokens ─────────────────────────────────────────────── */
+:root{
+  --ground:#EDEFE3;
+  --surface:#F6F7EF;
+  --surface-2:#E3E7D6;
+  --ink:#14180E;
+  --ink-2:#4C5343;
+  --ink-3:#6E7663;
+  --line:#D2D6C2;
+  --indigo:#24316B;
+  --indigo-soft:#DCE0F0;
+  --oxide:#AE4128;
+  --turmeric:#D9922A;
+  --leaf:#3E6B39;
+  --shadow:0 1px 0 rgba(20,24,14,.06), 0 18px 40px -28px rgba(20,24,14,.45);
+
+  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --font-body:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-tamil:"Anek Tamil","Nirmala UI","Latha",system-ui,sans-serif;
+
+  --f-hero:clamp(2.9rem,8vw,6.4rem);
+  --f-h2:clamp(2rem,4.6vw,3.6rem);
+  --f-h3:clamp(1.3rem,2.1vw,1.7rem);
+  --f-body:clamp(1.02rem,1.15vw,1.16rem);
+  --f-small:.83rem;
+
+  --pad:clamp(1.15rem,4vw,4.5rem);
+  --wide:74rem;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#10130C;
+    --surface:#191D14;
+    --surface-2:#22271B;
+    --ink:#EDEFE3;
+    --ink-2:#A8B09A;
+    --ink-3:#868E78;
+    --line:#2E3425;
+    --indigo:#A5B4F4;
+    --indigo-soft:#232A47;
+    --oxide:#E4795C;
+    --turmeric:#EFB055;
+    --leaf:#83B478;
+    --shadow:0 1px 0 rgba(0,0,0,.4), 0 22px 50px -30px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#10130C;
+  --surface:#191D14;
+  --surface-2:#22271B;
+  --ink:#EDEFE3;
+  --ink-2:#A8B09A;
+  --ink-3:#868E78;
+  --line:#2E3425;
+  --indigo:#A5B4F4;
+  --indigo-soft:#232A47;
+  --oxide:#E4795C;
+  --turmeric:#EFB055;
+  --leaf:#83B478;
+  --shadow:0 1px 0 rgba(0,0,0,.4), 0 22px 50px -30px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:var(--f-body);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+a{color:inherit}
+:where(a,button,input,summary):focus-visible{
+  outline:2.5px solid var(--oxide);
+  outline-offset:3px;
+  border-radius:2px;
+}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;text-wrap:balance;margin:0;line-height:1.03;letter-spacing:-.022em}
+p{margin:0}
+
+.ta{font-family:var(--font-tamil);font-weight:500}
+.eyebrow{
+  font-family:var(--font-tamil);
+  font-size:var(--f-small);
+  font-weight:600;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  color:var(--ink-3);
+  position:relative;padding-left:2.3rem;line-height:1.5;
+}
+.eyebrow::before{content:"";position:absolute;left:0;top:.7em;width:1.6rem;height:1px;background:currentColor;opacity:.6}
+.shell{max-width:var(--wide);margin-inline:auto;padding-inline:var(--pad)}
+.lede{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.5;color:var(--ink-2);max-width:34ch}
+.prose{max-width:62ch;color:var(--ink-2)}
+.prose + .prose{margin-top:1.1rem}
+
+/* ─── nav ────────────────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:color-mix(in srgb,var(--ground) 88%,transparent);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease, background .3s ease;
+}
+.nav.stuck{border-bottom-color:var(--line)}
+.nav-in{
+  max-width:var(--wide);margin-inline:auto;padding:.85rem var(--pad);
+  display:flex;align-items:center;gap:1.4rem;
+}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;margin-right:auto}
+.brand .mark{width:2rem;height:2rem;flex:none}
+.brand b{font-family:var(--font-display);font-weight:600;font-size:1.06rem;letter-spacing:-.03em;line-height:1}
+.brand span{display:block;font-family:var(--font-tamil);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin-top:.15rem}
+.nav-links{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+.nav-links a{
+  font-family:var(--font-tamil);font-size:.86rem;font-weight:500;letter-spacing:.02em;
+  text-decoration:none;color:var(--ink-2);padding-bottom:2px;
+  border-bottom:1.5px solid transparent;transition:color .2s,border-color .2s;
+}
+.nav-links a:hover{color:var(--ink);border-bottom-color:var(--oxide)}
+@media (max-width:860px){.nav-links{display:none}}
+@media (max-width:480px){.brand b + span{display:none}}
+
+.btn{
+  font-family:var(--font-tamil);font-weight:600;font-size:.86rem;letter-spacing:.04em;
+  padding:.62rem 1.15rem;border-radius:999px;border:1.5px solid var(--ink);
+  background:var(--ink);color:var(--ground);text-decoration:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;
+  transition:transform .18s cubic-bezier(.2,.8,.3,1), background .2s, color .2s;
+}
+.btn:hover{transform:translateY(-2px);background:var(--oxide);border-color:var(--oxide);color:#FFF6EE}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+.btn.light{background:#F4EFE2;border-color:#F4EFE2;color:#171B10}
+.btn.outline-light{background:transparent;border-color:rgba(244,239,226,.42);color:#F4EFE2}
+.btn.outline-light:hover{background:rgba(244,239,226,.1);border-color:#F4EFE2;color:#F4EFE2}
+
+/* ─── hero: a committed single-look dawn scene ───────────── */
+.hero{position:relative;isolation:isolate;color:#F4EFE2;background:#0D1226;overflow:hidden}
+.hero-scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero-scene svg{width:100%;height:100%;display:block}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(to top,rgba(9,12,30,.9) 0%,rgba(9,12,30,.5) 14%,rgba(9,12,30,.12) 30%,transparent 46%),
+    linear-gradient(105deg,rgba(9,12,30,.86) 6%,rgba(9,12,30,.46) 42%,rgba(9,12,30,.04) 78%);
+}
+.hero-in{
+  max-width:var(--wide);margin-inline:auto;padding:clamp(4rem,11vw,8.5rem) var(--pad) clamp(2.2rem,5vw,3.4rem);
+  min-height:min(88vh,50rem);display:flex;flex-direction:column;justify-content:flex-end;gap:1.6rem;
+}
+.hero .eyebrow{color:rgba(244,239,226,.72)}
+.hero h1{font-size:var(--f-hero);font-weight:400;letter-spacing:-.04em;max-width:15ch}
+.hero h1 em{font-family:var(--font-body);font-style:italic;font-weight:300;color:var(--turmeric)}
+.hero h1 .ta{display:block;font-size:.42em;font-weight:500;letter-spacing:.01em;color:rgba(244,239,226,.8);margin-bottom:.5rem}
+.hero-copy{font-size:clamp(1.05rem,1.5vw,1.28rem);line-height:1.5;color:rgba(244,239,226,.82);max-width:40ch;min-height:4.2em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+
+.slide-bar{
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  border-top:1px solid rgba(244,239,226,.2);padding-top:1rem;margin-top:.6rem;
+}
+.slide-dots{display:flex;gap:.5rem;list-style:none;margin:0;padding:0;flex:1;min-width:12rem}
+.slide-dots button{
+  all:unset;cursor:pointer;display:block;width:100%;padding-top:.55rem;
+  border-top:2px solid rgba(244,239,226,.25);
+  font-family:var(--font-tamil);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(244,239,226,.5);transition:color .25s,border-color .25s;
+}
+.slide-dots li{flex:1}
+.slide-dots [aria-current="true"]{color:#F4EFE2;border-top-color:var(--turmeric)}
+.slide-nav{display:flex;gap:.4rem}
+.slide-nav button{
+  all:unset;cursor:pointer;width:2.4rem;height:2.4rem;border-radius:999px;
+  border:1px solid rgba(244,239,226,.3);display:grid;place-items:center;
+  color:#F4EFE2;transition:background .2s,border-color .2s;
+}
+.slide-nav button:hover{background:rgba(244,239,226,.12);border-color:#F4EFE2}
+.slide-nav svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:1.7}
+.fade-swap{animation:fadeSwap .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes fadeSwap{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+/* ─── ticker ─────────────────────────────────────────────── */
+.ticker{
+  background:var(--ink);color:var(--ground);overflow:hidden;
+  border-block:1px solid var(--ink);
+}
+.ticker-track{display:flex;width:max-content;animation:slide 44s linear infinite}
+.ticker span{
+  font-family:var(--font-tamil);font-size:.84rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
+  padding:.72rem 1.3rem;display:inline-flex;align-items:center;gap:1.3rem;white-space:nowrap;
+}
+.ticker span::after{content:"◆";color:var(--turmeric);font-size:.55em;opacity:.9}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ─── chapter layout ─────────────────────────────────────── */
+.chapter{border-top:1px solid var(--line)}
+.chapter-in{
+  max-width:var(--wide);margin-inline:auto;padding:clamp(3.4rem,7vw,6rem) var(--pad);
+  display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr);gap:clamp(1.6rem,4vw,3.4rem);
+}
+@media (max-width:880px){.chapter-in{grid-template-columns:minmax(0,1fr);gap:1.6rem}}
+.rail{position:sticky;top:5.4rem;align-self:start;display:flex;flex-direction:column;gap:.35rem}
+@media (max-width:880px){.rail{position:static;flex-direction:row;align-items:baseline;gap:.8rem}}
+.rail .num{
+  font-family:var(--font-display);font-size:.78rem;font-weight:600;letter-spacing:.22em;
+  color:var(--oxide);
+}
+.rail .name{font-family:var(--font-tamil);font-size:1.45rem;font-weight:600;line-height:1.1;color:var(--ink)}
+.rail .gloss{font-size:.85rem;font-style:italic;color:var(--ink-3);line-height:1.3}
+.body-col{display:flex;flex-direction:column;gap:clamp(1.5rem,3vw,2.4rem);min-width:0}
+.body-col > *{min-width:0;max-width:100%}
+h2.title{font-size:var(--f-h2);font-weight:400;max-width:19ch}
+h2.title em{font-family:var(--font-body);font-style:italic;font-weight:300;color:var(--oxide)}
+
+/* ─── kolam divider ──────────────────────────────────────── */
+.kolam{display:block;width:100%;height:clamp(64px,7vw,96px);overflow:hidden}
+.kolam svg{width:100%;height:100%;display:block}
+.kolam .rule path{stroke:var(--line);stroke-width:1;fill:none}
+.kolam .loop{
+  fill:none;stroke:var(--oxide);stroke-width:1.5;stroke-linecap:round;opacity:.8;
+  stroke-dasharray:175;
+  transition:stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1);
+}
+:root.js .kolam .loop{stroke-dashoffset:175}
+.kolam .loop.alt{stroke:var(--indigo);opacity:.55;transition-delay:.25s}
+.kolam.in .loop{stroke-dashoffset:0}
+.kolam .pulli circle{fill:var(--ink-3);opacity:.5}
+:root.js .kolam.in .loop{stroke-dashoffset:0}
+
+/* ─── stream cards (three sourcing streams) ──────────────── */
+.streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stream{background:var(--surface);padding:1.6rem 1.5rem 1.7rem;display:flex;flex-direction:column;gap:.75rem;transition:background .25s}
+.stream:hover{background:var(--surface-2)}
+.stream .glyph{width:2.9rem;height:2.9rem;color:var(--leaf)}
+.stream .glyph svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.stream h3{font-size:var(--f-h3);font-weight:500}
+.stream .ta-sub{font-family:var(--font-tamil);font-size:.9rem;color:var(--oxide);font-weight:600;letter-spacing:.02em;margin-top:-.35rem}
+.stream p{color:var(--ink-2);font-size:.99rem;line-height:1.55}
+.stream ul{margin:.2rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem}
+.stream li{
+  font-family:var(--font-tamil);font-size:.73rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;
+  border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;color:var(--ink-3);
+}
+
+/* ─── the run (timeline) ─────────────────────────────────── */
+.run-wrap{overflow-x:auto;padding-bottom:.8rem;-webkit-overflow-scrolling:touch}
+.run{min-width:46rem;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;padding-top:2.6rem}
+.run::before{content:"";position:absolute;left:6%;right:6%;top:2.95rem;height:1.5px;background:repeating-linear-gradient(90deg,var(--line) 0 7px,transparent 7px 13px)}
+.stop{text-align:center;padding:0 .5rem;position:relative}
+.stop .dot{display:block;width:.8rem;height:.8rem;border-radius:999px;background:var(--ground);border:2px solid var(--oxide);margin:0 auto;position:relative;top:-.35rem}
+.stop.done .dot{background:var(--oxide)}
+.stop .time{font-family:var(--font-display);font-variant-numeric:tabular-nums;font-size:1.5rem;font-weight:600;letter-spacing:-.03em;margin-top:.6rem;display:block}
+.stop .what{font-family:var(--font-tamil);font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-top:.15rem;display:block}
+.stop .detail{display:block;font-size:.92rem;font-style:normal;color:var(--ink-2);margin-top:.4rem;line-height:1.45}
+
+/* ─── pantry ─────────────────────────────────────────────── */
+.pantry{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:1.15rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem;
+  box-shadow:var(--shadow);transition:transform .22s cubic-bezier(.2,.8,.3,1),border-color .22s;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--ink-3)}
+.card .jar{height:7.2rem;display:grid;place-items:center;margin-bottom:.2rem;overflow:hidden}
+.card .jar svg{height:7.2rem;width:auto;max-width:100%;display:block}
+.card .why b{white-space:nowrap}
+.card .kind{font-family:var(--font-tamil);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.card h3{font-size:1.18rem;font-weight:600;letter-spacing:-.02em}
+.card .ta-name{font-family:var(--font-tamil);font-size:.92rem;color:var(--oxide);font-weight:600;margin-top:-.3rem}
+.card p{font-size:.94rem;color:var(--ink-2);line-height:1.5}
+.card .why{
+  margin-top:auto;padding-top:.75rem;border-top:1px dashed var(--line);
+  display:flex;align-items:baseline;gap:.5rem;font-size:.86rem;color:var(--ink-2);
+}
+.card .why b{font-family:var(--font-display);font-weight:600;color:var(--leaf);letter-spacing:-.01em}
+
+/* ─── who it lifts ───────────────────────────────────────── */
+.lifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.6rem 1.8rem}
+.lift{display:flex;flex-direction:column;gap:.4rem;border-top:2px solid var(--ink);padding-top:.85rem}
+.lift:nth-child(3n+2){border-top-color:var(--oxide)}
+.lift:nth-child(3n+3){border-top-color:var(--turmeric)}
+.lift h3{font-size:1.1rem;font-weight:600;letter-spacing:-.02em}
+.lift .ta-sub{font-family:var(--font-tamil);font-size:.85rem;color:var(--ink-3);font-weight:600;margin-top:-.25rem}
+.lift p{font-size:.94rem;color:var(--ink-2);line-height:1.5}
+
+/* ─── meaning block ──────────────────────────────────────── */
+.meaning{background:var(--ink);color:var(--ground);border-top:1px solid var(--ink)}
+.meaning-in{max-width:var(--wide);margin-inline:auto;padding:clamp(3.5rem,8vw,7rem) var(--pad);display:grid;gap:2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+@media (max-width:880px){.meaning-in{grid-template-columns:minmax(0,1fr)}}
+.meaning .word{font-family:var(--font-tamil);font-size:clamp(2.4rem,6.2vw,5.4rem);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--ground);max-width:100%;white-space:nowrap}
+.meaning .pron{font-family:var(--font-body);font-style:italic;font-size:clamp(1.1rem,2vw,1.5rem);color:var(--turmeric);margin-top:.7rem}
+.meaning .defn{display:flex;flex-direction:column;gap:1rem;max-width:44ch}
+.meaning .defn p{color:rgba(237,239,227,.78);font-size:clamp(1.05rem,1.4vw,1.2rem)}
+.meaning .defn strong{color:var(--ground);font-weight:500}
+.meaning .eyebrow{color:rgba(237,239,227,.6)}
+.meaning .defn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.meaning .defn-list li{display:flex;gap:.8rem;align-items:baseline;border-bottom:1px solid rgba(237,239,227,.14);padding-bottom:.55rem}
+.meaning .defn-list b{font-family:var(--font-display);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--turmeric);font-weight:600;flex:none;width:5.2rem}
+.meaning .defn-list span{color:rgba(237,239,227,.82);font-size:.98rem}
+
+/* ─── promises ───────────────────────────────────────────── */
+.promises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (min-width:900px){.promises{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:460px){.promises{grid-template-columns:minmax(0,1fr)}}
+.promise{background:var(--ground);padding:1.4rem 1.3rem;display:flex;flex-direction:column;gap:.45rem}
+.promise .icn{width:1.9rem;height:1.9rem;color:var(--indigo)}
+.promise .icn svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.promise h3{font-size:1rem;font-weight:600;letter-spacing:-.01em;margin-top:.3rem}
+.promise p{font-size:.9rem;color:var(--ink-2);line-height:1.5}
+
+.label-strip{
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+  padding:1.1rem 1.25rem;display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;align-items:center;
+}
+.label-strip .li{display:flex;flex-direction:column;gap:.1rem}
+.label-strip .k{font-family:var(--font-tamil);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.label-strip .v{font-family:var(--font-display);font-weight:600;font-size:1rem;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* ─── voices ─────────────────────────────────────────────── */
+.voices{background:var(--surface);border-top:1px solid var(--line)}
+.voices-in{max-width:var(--wide);margin-inline:auto;padding:clamp(3rem,6vw,5rem) var(--pad);display:flex;flex-direction:column;gap:1.6rem}
+.quote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem;align-items:start}
+@media (max-width:680px){.quote{grid-template-columns:minmax(0,1fr);gap:.8rem}}
+.quote .mark{font-family:var(--font-body);font-size:5rem;line-height:.72;color:var(--oxide);opacity:.5;font-style:italic}
+.quote blockquote{margin:0;font-size:clamp(1.2rem,2.4vw,1.75rem);line-height:1.35;font-style:italic;font-weight:300;max-width:30ch;text-wrap:pretty}
+.quote figcaption{margin-top:1rem;font-family:var(--font-tamil);font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.note{font-size:.8rem;color:var(--ink-3);font-style:italic}
+
+/* ─── cta ────────────────────────────────────────────────── */
+.cta{background:var(--leaf);color:#F6F7EF;position:relative;overflow:hidden}
+.cta-in{max-width:var(--wide);margin-inline:auto;padding:clamp(3rem,7vw,5.4rem) var(--pad);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:2.2rem;align-items:center}
+@media (max-width:880px){.cta-in{grid-template-columns:minmax(0,1fr)}}
+.cta h2{font-size:var(--f-h2);font-weight:400;max-width:16ch}
+.cta h2 em{font-family:var(--font-body);font-style:italic;font-weight:300;color:#F6E2B8}
+.cta p{color:rgba(246,247,239,.85);max-width:40ch;margin-top:.9rem}
+.form{display:flex;flex-direction:column;gap:.7rem;background:rgba(0,0,0,.16);border:1px solid rgba(246,247,239,.22);border-radius:16px;padding:1.2rem}
+.form label{font-family:var(--font-tamil);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;color:rgba(246,247,239,.75)}
+.form input,.form select{
+  font-family:var(--font-body);font-size:1rem;color:#F6F7EF;
+  background:rgba(0,0,0,.2);border:1px solid rgba(246,247,239,.3);border-radius:9px;padding:.62rem .8rem;width:100%;
+}
+.form input::placeholder{color:rgba(246,247,239,.5)}
+.form select option{color:#14180E}
+.form .row{display:flex;gap:.6rem;flex-wrap:wrap}
+.form .row > *{flex:1;min-width:9rem}
+.form .fine{font-size:.76rem;color:rgba(246,247,239,.65);font-style:italic}
+.form-msg{font-size:.86rem;color:#F6E2B8;min-height:1.2em}
+
+/* ─── footer ─────────────────────────────────────────────── */
+footer{background:var(--ink);color:var(--ground)}
+.foot-in{max-width:var(--wide);margin-inline:auto;padding:clamp(2.6rem,6vw,4.2rem) var(--pad) 1.6rem;display:grid;gap:2rem;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}
+@media (max-width:880px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.foot-in{grid-template-columns:minmax(0,1fr)}}
+footer h4{font-family:var(--font-tamil);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--turmeric);font-weight:600;margin-bottom:.9rem}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+footer a{color:rgba(237,239,227,.78);text-decoration:none;font-size:.94rem}
+footer a:hover{color:var(--ground);text-decoration:underline;text-underline-offset:3px}
+footer .blurb{color:rgba(237,239,227,.7);font-size:.96rem;max-width:34ch;margin-top:.9rem}
+.foot-brand{display:flex;align-items:center;gap:.6rem}
+.foot-brand b{font-family:var(--font-display);font-size:1.15rem;font-weight:600;letter-spacing:-.03em}
+.foot-brand .mark{width:2.2rem;height:2.2rem;color:var(--turmeric)}
+.foot-bottom{
+  max-width:var(--wide);margin-inline:auto;padding:1.1rem var(--pad) 2rem;
+  border-top:1px solid rgba(237,239,227,.15);display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;
+  font-size:.8rem;color:rgba(237,239,227,.55);
+}
+.foot-bottom .ta{letter-spacing:.05em}
+
+/* ─── reveal (enhancement only) ──────────────────────────── */
+:root.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+:root.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  :root.js .reveal{opacity:1;transform:none;transition:none}
+  .ticker-track{animation:none}
+  .kolam .loop{transition:none;stroke-dashoffset:0}
+  *{scroll-behavior:auto !important}
+}
+html{scroll-behavior:smooth}
+section,header,footer{scroll-margin-top:4.8rem}
+</style>
+</head>
+<body>
+<!-- ══ nav ══════════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+        <path d="M20 32c0-7 0-11 0-15" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M20 21c-5-1-8-4-8.5-9 5 .5 8 3.5 8.5 9Z" fill="currentColor" opacity=".85"/>
+        <path d="M20 24c5-1 8-4 8.5-9-5 .5-8 3.5-8.5 9Z" fill="currentColor" opacity=".55"/>
+        <circle cx="20" cy="10" r="2.1" fill="currentColor"/>
+      </svg>
+      <span>
+        <b>Semmai Harvest</b>
+        <span>செம்மை · Cauvery Delta</span>
+      </span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#run">The Run</a></li>
+      <li><a href="#pantry">Pantry</a></li>
+      <li><a href="#impact">Our Impact</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="#contact">Start a box <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</nav>
+
+<!-- ══ hero ═════════════════════════════════════════════════ -->
+<header class="hero" id="top">
+  <div class="hero-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" role="presentation">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0B1030"/>
+          <stop offset="42%" stop-color="#1E2B57"/>
+          <stop offset="72%" stop-color="#7A5A54"/>
+          <stop offset="88%" stop-color="#C98944"/>
+          <stop offset="100%" stop-color="#E9AC55"/>
+        </linearGradient>
+        <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFD9A0" stop-opacity=".55"/>
+          <stop offset="45%" stop-color="#F5B36A" stop-opacity=".22"/>
+          <stop offset="100%" stop-color="#E39A4E" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E6A85C"/>
+          <stop offset="100%" stop-color="#2A2A28"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="760" fill="url(#sky)"/>
+      <circle cx="1075" cy="527" r="210" fill="url(#glow)"/>
+      <circle cx="1075" cy="527" r="54" fill="#FFEDC8"/>
+      <!-- distant treeline -->
+      <g fill="#1A2036" opacity=".9">
+        <path d="M0 566h1440v40H0z"/>
+        <g>
+          <path d="M120 566c0-22 8-38 18-38s18 16 18 38Z"/>
+          <path d="M300 566c0-30 10-52 22-52s22 22 22 52Z"/>
+          <path d="M520 566c0-18 7-32 15-32s15 14 15 32Z"/>
+          <path d="M900 566c0-26 9-46 20-46s20 20 20 46Z"/>
+          <path d="M1230 566c0-22 8-38 18-38s18 16 18 38Z"/>
+        </g>
+      </g>
+      <!-- palms -->
+      <g stroke="#161B2E" fill="none" stroke-width="4" stroke-linecap="round" opacity=".95">
+        <path d="M196 566c4-46 2-74-6-104"/>
+        <path d="M190 462c-16-10-30-9-42 2M190 462c-18 2-29 11-33 25M190 462c14-13 28-16 43-9M190 462c15 4 24 13 27 27M190 462c2-16-3-28-14-37"/>
+        <path d="M1352 566c-5-58-3-92 5-128"/>
+        <path d="M1357 438c-18-12-34-11-48 2M1357 438c-20 3-33 13-38 29M1357 438c16-15 32-18 49-10M1357 438c17 5 27 15 31 31"/>
+      </g>
+      <!-- flooded paddy -->
+      <rect y="566" width="1440" height="194" fill="url(#water)"/>
+      <g stroke="#F6C87E" stroke-width="2" opacity=".5">
+        <path d="M1052 600h46M1040 622h70M1026 648h98M1010 680h130M994 716h162"/>
+      </g>
+      <!-- bunds -->
+      <g stroke="#0F1220" stroke-width="3" fill="none" opacity=".55">
+        <path d="M-20 604C280 596 900 612 1460 598"/>
+        <path d="M-20 664C320 650 960 676 1460 658"/>
+        <path d="M-20 736C360 716 1000 748 1460 724"/>
+      </g>
+      <!-- paddy stalks foreground -->
+      <g stroke="#0C0F1C" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85">
+        <path d="M60 760c-6-40-4-62 6-84M60 700c-14-6-22-16-24-30M66 690c12-8 18-19 18-33"/>
+        <path d="M180 760c8-46 6-70-4-92M176 692c-14-4-22-14-25-28M184 684c13-6 20-17 21-31"/>
+        <path d="M1290 760c-8-52-6-80 4-104M1286 686c-15-5-24-16-27-31M1296 678c14-7 21-19 22-34"/>
+      </g>
+      <!-- birds -->
+      <g stroke="#0E1224" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".65">
+        <path d="M760 250c8-8 14-8 21 0M781 250c8-8 14-8 21 0"/>
+        <path d="M846 206c6-6 11-6 16 0M862 206c6-6 11-6 16 0"/>
+        <path d="M690 320c5-5 9-5 13 0M703 320c5-5 9-5 13 0"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-in">
+    <p class="eyebrow" id="hero-eyebrow">Chapter One · <span class="ta">நிலம்</span> · the land</p>
+    <h1 id="hero-h1">
+      <span class="ta">செம்மை அறுவடை</span>
+      Food with <em>a village</em> attached to it.
+    </h1>
+    <p class="hero-copy" id="hero-copy">Every packet we send out carries a name, a village and an hour. Not a barcode pretending to be a farm.</p>
+    <div class="hero-actions">
+      <a class="btn light" href="#pantry">See the pantry</a>
+      <a class="btn outline-light" href="#story">Read the story</a>
+    </div>
+    <div class="slide-bar">
+      <ul class="slide-dots" id="dots">
+        <li><button type="button" data-i="0" aria-current="true">The land</button></li>
+        <li><button type="button" data-i="1" aria-current="false">The run</button></li>
+        <li><button type="button" data-i="2" aria-current="false">The share</button></li>
+      </ul>
+      <div class="slide-nav">
+        <button type="button" id="prev" aria-label="Previous story"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" id="next" aria-label="Next story"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══ ticker ═══════════════════════════════════════════════ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span>கை குத்தல் அரிசி · Hand-pounded rice</span>
+    <span>மரச்செக்கு எண்ணெய் · Wood-pressed sesame</span>
+    <span>நாட்டு சர்க்கரை · Palm jaggery</span>
+    <span>A2 நெய் · Bilona ghee</span>
+    <span>கருப்பு கவுனி · Black kavuni rice</span>
+    <span>சிறுதானியம் · Millets</span>
+  </div>
+</div>
+
+<!-- ══ chapter 02 — the gap ═════════════════════════════════ -->
+<section class="chapter" id="story">
+  <div class="chapter-in">
+    <div class="rail reveal">
+      <span class="num">02</span>
+      <span class="name ta">இடைவெளி</span>
+      <span class="gloss">Idaiveli — the gap</span>
+    </div>
+    <div class="body-col">
+      <div class="reveal">
+        <p class="eyebrow">Why we exist</p>
+        <h2 class="title" style="margin-top:.9rem">A farmer sells at dawn for ₹1. You pay ₹3 by evening. <em>Neither of you set that price.</em></h2>
+      </div>
+      <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.6rem">
+        <div>
+          <p class="prose">Semmai Harvest began in a Thanjavur village with a plain observation: the two people who actually matter in a food chain — the person who grows and the person who eats — are the two with the least say in it. Between them sit four or five hands, each taking a cut for the risk of moving a sack.</p>
+          <p class="prose">So we removed the sacks-moving business and replaced it with people. Young men and women from the same villages run our collection routes as micro-entrepreneurs — they weigh, they grade, they load, they earn a route margin instead of a daily wage.</p>
+        </div>
+        <div>
+          <p class="prose">The farmer is paid a published rate at the gate, on the day, by transfer. The route runner earns from volume they control. And you get produce that was still in soil, or still in the udder, this morning.</p>
+          <p class="prose">That is the whole model. It is not clever. It is simply what happens when you stop paying for distance and start paying for the harvest.</p>
+        </div>
+      </div>
+      <div class="reveal label-strip">
+        <div class="li"><span class="k">Our commitment to the grower</span><span class="v">≥ 70% of shelf price</span></div>
+        <div class="li"><span class="k">Delta villages on route</span><span class="v">18</span></div>
+        <div class="li"><span class="k">Route entrepreneurs</span><span class="v">24</span></div>
+        <div class="li"><span class="k">Cut-to-doorstep target</span><span class="v">under 6 hrs</span></div>
+      </div>
+      <p class="note reveal">Figures above describe the model we operate to — swap in audited numbers before launch.</p>
+    </div>
+  </div>
+</section>
+
+<div class="kolam" data-kolam aria-hidden="true">
+  <svg viewBox="0 0 1200 96" preserveAspectRatio="xMidYMid meet">
+    <g class="rule"><path d="M40 48H544"/><path d="M656 48H1160"/></g>
+    <path class="loop" vector-effect="non-scaling-stroke" d="M600 18 A21.6 21.6 0 0 1 630 48 A21.6 21.6 0 0 1 600 78 A21.6 21.6 0 0 1 570 48 A21.6 21.6 0 0 1 600 18Z"/>
+    <path class="loop alt" vector-effect="non-scaling-stroke" d="M600 18 A21.6 21.6 0 0 1 630 48 A21.6 21.6 0 0 1 600 78 A21.6 21.6 0 0 1 570 48 A21.6 21.6 0 0 1 600 18Z" transform="rotate(45 600 48)"/>
+    <g class="pulli"><circle cx="600" cy="48" r="2.6"/><circle cx="630" cy="48" r="2.6"/><circle cx="570" cy="48" r="2.6"/><circle cx="600" cy="78" r="2.6"/><circle cx="600" cy="18" r="2.6"/><circle cx="621.2" cy="69.2" r="2.6"/><circle cx="578.8" cy="69.2" r="2.6"/><circle cx="621.2" cy="26.8" r="2.6"/><circle cx="578.8" cy="26.8" r="2.6"/></g>
+  </svg>
+</div>
+
+<!-- ══ chapter 03 — three streams ═══════════════════════════ -->
+<section class="chapter" id="streams">
+  <div class="chapter-in">
+    <div class="rail reveal">
+      <span class="num">03</span>
+      <span class="name ta">மூன்று சமையல்</span>
+      <span class="gloss">Moondru samaiyal — three kitchens</span>
+    </div>
+    <div class="body-col">
+      <div class="reveal">
+        <p class="eyebrow">Where it comes from</p>
+        <h2 class="title" style="margin-top:.9rem">Everything we sell comes from one of three places. <em>All three have a name on the door.</em></h2>
+      </div>
+      <div class="streams reveal">
+        <article class="stream">
+          <span class="glyph"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 30h32M8 30V18l12-9 12 9v12"/><path d="M16 30v-8h8v8"/><path d="M20 4v3"/></svg></span>
+          <h3>Thatha's field</h3>
+          <p class="ta-sub">தாத்தா வயல்</p>
+          <p>Grain, pulses and greens from smallholder plots of two acres or less, cut to order rather than cut to stock. Nothing is polished, waxed or gassed to look younger than it is.</p>
+          <ul><li>Rice</li><li>Millets</li><li>Pulses</li><li>Greens</li></ul>
+        </article>
+        <article class="stream">
+          <span class="glyph"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 17c0-4 3-7 7-7h8c4 0 7 3 7 7v3c0 6-4 11-11 11S9 26 9 20Z"/><path d="M13 10 9 4M27 10l4-6"/><path d="M17 20h6"/></svg></span>
+          <h3>The village dairy</h3>
+          <p class="ta-sub">கூட்டுறவு பால்</p>
+          <p>Morning milk from indigenous Kangayam and Umblachery herds, collected at the doorstep of eleven households and chilled within the hour. Churned to ghee the old way, in wooden vats.</p>
+          <ul><li>A2 milk</li><li>Bilona ghee</li><li>Curd</li><li>Paneer</li></ul>
+        </article>
+        <article class="stream">
+          <span class="glyph"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 15h20l-2 20H12Z"/><path d="M14 15c0-5 2-9 6-9s6 4 6 9"/><path d="M16 22h8M16 28h8"/></svg></span>
+          <h3>Chithi's kitchen</h3>
+          <p class="ta-sub">சித்தி சமையலறை</p>
+          <p>Pickles, podis and sweets made in home kitchens by women who were already making them for their families — now paid per batch, with their village printed on the label beside ours.</p>
+          <ul><li>Pickles</li><li>Podi</li><li>Sweets</li><li>Batter</li></ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ chapter 04 — the run ═════════════════════════════════ -->
+<section class="chapter" id="run">
+  <div class="chapter-in">
+    <div class="rail reveal">
+      <span class="num">04</span>
+      <span class="name ta">பயணம்</span>
+      <span class="gloss">Payanam — the journey</span>
+    </div>
+    <div class="body-col">
+      <div class="reveal">
+        <p class="eyebrow">One morning, start to finish</p>
+        <h2 class="title" style="margin-top:.9rem">Freshness is not a claim. <em>It is a timetable.</em></h2>
+        <p class="prose" style="margin-top:1rem">This is the Thanjavur–Trichy route, run every day of the year including the days nobody wants to drive. If a stop slips, your packet tells you so — the pack slip prints the real hour, not the intended one.</p>
+      </div>
+      <div class="run-wrap reveal">
+        <div class="run">
+          <div class="stop done">
+            <span class="dot"></span>
+            <span class="time">4:10</span>
+            <span class="what ta">கறவை · milking</span>
+            <span class="detail">Households in Vallam and Sengipatti milk by hand; our runner is already on the lane.</span>
+          </div>
+          <div class="stop done">
+            <span class="dot"></span>
+            <span class="time">5:25</span>
+            <span class="what ta">சேகரிப்பு · collection</span>
+            <span class="detail">Weighed, fat-tested and logged at the village point. Payment lands the same afternoon.</span>
+          </div>
+          <div class="stop done">
+            <span class="dot"></span>
+            <span class="time">6:40</span>
+            <span class="what ta">அறுவடை · cut</span>
+            <span class="detail">Greens and vegetables cut against the day's actual orders — never in advance of them.</span>
+          </div>
+          <div class="stop done">
+            <span class="dot"></span>
+            <span class="time">7:55</span>
+            <span class="what ta">கட்டுதல் · packing</span>
+            <span class="detail">Boxed in glass and cloth at the route hub. The slip is printed with the hour of each item.</span>
+          </div>
+          <div class="stop">
+            <span class="dot"></span>
+            <span class="time">9:30</span>
+            <span class="what ta">வீடு · your door</span>
+            <span class="detail">Delivered before the first coffee is cold. Empties collected on the next run.</span>
+          </div>
+        </div>
+      </div>
+      <p class="note reveal">Route times shown are the schedule we operate to; actual timings print on every pack slip.</p>
+    </div>
+  </div>
+</section>
+
+<div class="kolam" data-kolam aria-hidden="true">
+  <svg viewBox="0 0 1200 96" preserveAspectRatio="xMidYMid meet">
+    <g class="rule"><path d="M40 48H544"/><path d="M656 48H1160"/></g>
+    <path class="loop" vector-effect="non-scaling-stroke" d="M600 18 A21.6 21.6 0 0 1 630 48 A21.6 21.6 0 0 1 600 78 A21.6 21.6 0 0 1 570 48 A21.6 21.6 0 0 1 600 18Z"/>
+    <path class="loop alt" vector-effect="non-scaling-stroke" d="M600 18 A21.6 21.6 0 0 1 630 48 A21.6 21.6 0 0 1 600 78 A21.6 21.6 0 0 1 570 48 A21.6 21.6 0 0 1 600 18Z" transform="rotate(45 600 48)"/>
+    <g class="pulli"><circle cx="600" cy="48" r="2.6"/><circle cx="630" cy="48" r="2.6"/><circle cx="570" cy="48" r="2.6"/><circle cx="600" cy="78" r="2.6"/><circle cx="600" cy="18" r="2.6"/><circle cx="621.2" cy="69.2" r="2.6"/><circle cx="578.8" cy="69.2" r="2.6"/><circle cx="621.2" cy="26.8" r="2.6"/><circle cx="578.8" cy="26.8" r="2.6"/></g>
+  </svg>
+</div>
+
+<!-- ══ chapter 05 — pantry ══════════════════════════════════ -->
+<section class="chapter" id="pantry">
+  <div class="chapter-in">
+    <div class="rail reveal">
+      <span class="num">05</span>
+      <span class="name ta">அறுவடை</span>
+      <span class="gloss">Aruvadai — the harvest</span>
+    </div>
+    <div class="body-col">
+      <div class="reveal">
+        <p class="eyebrow">The pantry</p>
+        <h2 class="title" style="margin-top:.9rem">Six staples, not six hundred. <em>Each one made the slow way.</em></h2>
+        <p class="prose" style="margin-top:1rem">We only stock what the delta already grows well. If a village nearby cannot make it honestly, it does not go on this list.</p>
+      </div>
+
+      <div class="pantry reveal">
+        <article class="card">
+          <div class="jar"><svg viewBox="0 0 90 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink-3)">
+            <path d="M26 18h38v10H26z" fill="var(--turmeric)" stroke="var(--ink-3)"/>
+            <path d="M22 30h46c4 0 6 3 6 7v56c0 6-4 10-10 10H26c-6 0-10-4-10-10V37c0-4 2-7 6-7Z" fill="var(--surface-2)"/>
+            <path d="M18 58h54v37c0 5-3 8-8 8H26c-5 0-8-3-8-8Z" fill="var(--turmeric)" opacity=".85" stroke="none"/>
+            <path d="M18 58c8 4 14-4 22 0s14 4 22 0 8 2 12 0" stroke="var(--ink-3)"/>
+          </svg></div>
+          <span class="kind">The village dairy</span>
+          <h3>A2 Bilona Ghee</h3>
+          <p class="ta-name">கை கடைந்த நெய்</p>
+          <p>Curd is set overnight, hand-churned to butter at dawn and simmered on a wood flame until it smells like a temple. Never made from cream shortcuts.</p>
+          <p class="why"><b>1.9 kg</b> of curd churned for every 100 g jar</p>
+        </article>
+
+        <article class="card">
+          <div class="jar"><svg viewBox="0 0 90 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink-3)">
+            <path d="M20 40c0-6 5-10 10-10h30c5 0 10 4 10 10l6 55c1 6-4 11-10 11H24c-6 0-11-5-10-11Z" fill="var(--surface-2)"/>
+            <path d="M30 30V16c0-4 3-6 7-6h16c4 0 7 2 7 6v14" />
+            <path d="M17 70h56l-4 25c-1 6-5 11-11 11H32c-6 0-10-5-11-11Z" fill="var(--leaf)" opacity=".55" stroke="none"/>
+            <path d="M30 84c4-4 8-4 12 0M48 92c4-4 8-4 12 0" stroke="var(--ink-3)" opacity=".7"/>
+          </svg></div>
+          <span class="kind">Thatha's field</span>
+          <h3>Kai Kuthal Ponni Rice</h3>
+          <p class="ta-name">கை குத்தல் பொன்னி</p>
+          <p>Pounded, not milled — so the bran layer stays on and the grain cooks up nutty instead of glassy. Harvested from the Kollidam bank fields.</p>
+          <p class="why"><b>Bran left on</b> · single-village lot, milled weekly</p>
+        </article>
+
+        <article class="card">
+          <div class="jar"><svg viewBox="0 0 90 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink-3)">
+            <path d="M38 8h14v18l14 22c3 5 4 8 4 13v37c0 6-4 10-10 10H30c-6 0-10-4-10-10V61c0-5 1-8 4-13l14-22Z" fill="var(--surface-2)"/>
+            <path d="M17 66h56v32c0 6-4 10-10 10H27c-6 0-10-4-10-10Z" fill="var(--turmeric)" opacity=".7" stroke="none"/>
+            <path d="M36 4h18v6H36z" fill="var(--oxide)" stroke="var(--ink-3)"/>
+            <path d="M30 78h30" stroke="var(--ink-3)" opacity=".6"/>
+          </svg></div>
+          <span class="kind">Thatha's field</span>
+          <h3>Marachekku Sesame Oil</h3>
+          <p class="ta-name">மரச்செக்கு நல்லெண்ணெய்</p>
+          <p>Pressed in a slow-turning wooden ghani so the seed never heats past body temperature. Cloudy, sediment at the bottom, exactly as it should be.</p>
+          <p class="why"><b>Under 45°C</b> at the press · unrefined, unfiltered</p>
+        </article>
+
+        <article class="card">
+          <div class="jar"><svg viewBox="0 0 90 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink-3)">
+            <path d="M14 46h62l-5 50c-1 6-5 10-11 10H30c-6 0-10-4-11-10Z" fill="var(--surface-2)"/>
+            <path d="M10 34h70v12H10z" fill="var(--indigo)" opacity=".35"/>
+            <path d="M24 34c0-12 9-22 21-22s21 10 21 22" />
+            <circle cx="34" cy="72" r="6" fill="var(--ink)" opacity=".55" stroke="none"/>
+            <circle cx="52" cy="84" r="7" fill="var(--ink)" opacity=".4" stroke="none"/>
+            <circle cx="50" cy="64" r="5" fill="var(--ink)" opacity=".3" stroke="none"/>
+          </svg></div>
+          <span class="kind">Thatha's field</span>
+          <h3>Karuppu Kavuni Rice</h3>
+          <p class="ta-name">கருப்பு கவுனி</p>
+          <p>The old Chettinad black rice, once grown for kings and nearly lost to hybrids. Long-soaking, deep purple in the pot, faintly sweet.</p>
+          <p class="why"><b>One harvest a year</b> · six families still grow it for us</p>
+        </article>
+
+        <article class="card">
+          <div class="jar"><svg viewBox="0 0 90 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink-3)">
+            <path d="M16 62 45 40l29 22v34c0 6-4 10-10 10H26c-6 0-10-4-10-10Z" fill="var(--oxide)" opacity=".5" stroke="var(--ink-3)"/>
+            <path d="M45 40 16 62M45 40l29 22M45 40V22" />
+            <path d="M30 22c0-7 7-12 15-12s15 5 15 12Z" fill="var(--leaf)" opacity=".5"/>
+            <path d="M28 78h34" opacity=".6"/>
+          </svg></div>
+          <span class="kind">Chithi's kitchen</span>
+          <h3>Nattu Sakkarai</h3>
+          <p class="ta-name">நாட்டு சர்க்கரை</p>
+          <p>Palm sap boiled down in open pans by tappers in Pattukkottai. Dark, mineral, slightly smoky — nothing added to bleach it pale.</p>
+          <p class="why"><b>Zero sulphur</b> · sap to block in a single day</p>
+        </article>
+
+        <article class="card">
+          <div class="jar"><svg viewBox="0 0 90 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink-3)">
+            <path d="M22 34h46l4 58c1 7-4 12-11 12H29c-7 0-12-5-11-12Z" fill="var(--surface-2)"/>
+            <path d="M18 26h54v10H18z" fill="var(--oxide)" opacity=".7"/>
+            <path d="M27 26c1-9 8-14 18-14s17 5 18 14" />
+            <path d="M24 60h42l-3 32c-1 5-4 8-9 8H36c-5 0-8-3-9-8Z" fill="var(--oxide)" opacity=".45" stroke="none"/>
+            <path d="M32 72h26M34 84h22" stroke="var(--ink-3)" opacity=".55"/>
+          </svg></div>
+          <span class="kind">Chithi's kitchen</span>
+          <h3>Kara Podi</h3>
+          <p class="ta-name">காரப் பொடி</p>
+          <p>Roasted in small iron kadais by four women in Orathanadu, each to her own family's ratio. The label tells you whose batch you got.</p>
+          <p class="why"><b>2 kg batches</b> · roasted the week it ships</p>
+        </article>
+      </div>
+      <p class="note reveal">Product photography drops into the illustration slots above — the layout is built to take it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ meaning ══════════════════════════════════════════════ -->
+<section class="meaning" id="meaning">
+  <div class="meaning-in">
+    <div class="reveal">
+      <p class="eyebrow">The name</p>
+      <p class="word">செம்மை</p>
+      <p class="pron">sem·mai — Tamil</p>
+    </div>
+    <div class="defn reveal">
+      <p><strong>Semmai</strong> is one of those Tamil words that refuses a clean English swap. Ask ten people in the delta and you will get ten answers, all of them about the same thing.</p>
+      <ul class="defn-list">
+        <li><b>Noun</b><span>Straightness. A furrow ploughed true, end to end.</span></li>
+        <li><b>Noun</b><span>Integrity. Doing the thing properly when nobody is checking.</span></li>
+        <li><b>Adj.</b><span>Excellent — the way a grandmother says it about your rice.</span></li>
+      </ul>
+      <p>We took it because it sets a standard we can be held to. Anyone can print <em>natural</em> on a bag. Nobody in a Tamil household would let you get away with calling something <strong>semmai</strong> if it wasn't.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ chapter 06 — impact ══════════════════════════════════ -->
+<section class="chapter" id="impact">
+  <div class="chapter-in">
+    <div class="rail reveal">
+      <span class="num">06</span>
+      <span class="name ta">பங்கு</span>
+      <span class="gloss">Pangu — the share</span>
+    </div>
+    <div class="body-col">
+      <div class="reveal">
+        <p class="eyebrow">Who the harvest lifts</p>
+        <h2 class="title" style="margin-top:.9rem">One box moves money through six pairs of hands. <em>All six live within an hour of the field.</em></h2>
+      </div>
+      <div class="lifts reveal">
+        <div class="lift">
+          <h3>The farmer</h3>
+          <p class="ta-sub">விவசாயி</p>
+          <p>Paid a published gate rate on the day of collection, by bank transfer, with the weight slip in hand. No commission agent, no two-week wait.</p>
+        </div>
+        <div class="lift">
+          <h3>The route runner</h3>
+          <p class="ta-sub">வழித் தொழில்முனைவோர்</p>
+          <p>A young person from the village runs the collection route as their own business, earning on volume instead of drawing a driver's wage.</p>
+        </div>
+        <div class="lift">
+          <h3>The home cook</h3>
+          <p class="ta-sub">வீட்டு சமையல்காரர்</p>
+          <p>Women making pickles and podis at home get an order book, packaging and a label with their own village on it — not anonymous white-label work.</p>
+        </div>
+        <div class="lift">
+          <h3>The student</h3>
+          <p class="ta-sub">மாணவர்</p>
+          <p>Weekend route shifts and a stipend for agri-college students who would otherwise leave the district the week they graduate.</p>
+        </div>
+        <div class="lift">
+          <h3>The delta soil</h3>
+          <p class="ta-sub">நிலம்</p>
+          <p>We buy heirloom paddy at a premium precisely because it is harder to grow, which is the only reason anyone keeps growing it.</p>
+        </div>
+        <div class="lift">
+          <h3>You</h3>
+          <p class="ta-sub">நீங்கள்</p>
+          <p>You get food that hasn't been sitting in a warehouse learning to look fresh — and a receipt showing where your money actually went.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:.6rem">
+        <p class="eyebrow" style="margin-bottom:1rem">What's printed on every packet</p>
+        <div class="promises">
+          <div class="promise">
+            <span class="icn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <h3>Hour of making</h3>
+            <p>Not just the date. The hour it was cut, churned or roasted — and the hour it was packed.</p>
+          </div>
+          <div class="promise">
+            <span class="icn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Nothing added</h3>
+            <p>No preservative, no colour, no bleaching agent. If a jar separates or settles, that is the point.</p>
+          </div>
+          <div class="promise">
+            <span class="icn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <h3>Village of origin</h3>
+            <p>The name of the village, and a code that tells our team exactly whose lot it came from.</p>
+          </div>
+          <div class="promise">
+            <span class="icn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></span>
+            <h3>Glass goes back</h3>
+            <p>Jars and bottles are collected on your next delivery, washed at the hub and refilled.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ voices ═══════════════════════════════════════════════ -->
+<section class="voices" id="voices">
+  <div class="voices-in">
+    <p class="eyebrow reveal">Voices from the route</p>
+    <figure class="quote reveal" id="quote">
+      <span class="mark" aria-hidden="true">&ldquo;</span>
+      <div>
+        <blockquote id="q-text">The milk reaches my kitchen before my daughter is out of bed. I have stopped boiling it twice — there is no need.</blockquote>
+        <figcaption id="q-who">Subscriber · Trichy · sample quote</figcaption>
+      </div>
+    </figure>
+    <div class="slide-bar" style="border-top-color:var(--line)">
+      <ul class="slide-dots" id="q-dots">
+        <li><button type="button" data-i="0" aria-current="true" style="color:var(--ink);border-top-color:var(--oxide)">Subscriber</button></li>
+        <li><button type="button" data-i="1" aria-current="false" style="color:var(--ink-3)">Farmer</button></li>
+        <li><button type="button" data-i="2" aria-current="false" style="color:var(--ink-3)">Route runner</button></li>
+      </ul>
+      <div class="slide-nav">
+        <button type="button" id="q-prev" aria-label="Previous voice" style="border-color:var(--line);color:var(--ink)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" id="q-next" aria-label="Next voice" style="border-color:var(--line);color:var(--ink)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <p class="note">Placeholder voices, written to show the layout. Replace with consented quotes from real subscribers and growers before this page goes live.</p>
+  </div>
+</section>
+
+<!-- ══ cta ══════════════════════════════════════════════════ -->
+<section class="cta" id="contact">
+  <div class="cta-in">
+    <div class="reveal">
+      <p class="eyebrow" style="color:rgba(246,247,239,.7)">Chapter Seven · <span class="ta">உங்கள் பங்கு</span></p>
+      <h2 style="margin-top:.9rem">The next chapter has <em>your name</em> on the box.</h2>
+      <p>Tell us where you are and what your kitchen runs on. We open a route when twenty households on the same side of a city sign up — that is how the maths works for the farmer as well as for you.</p>
+      <p style="margin-top:1.1rem;font-size:.92rem">Or just call and ask us anything: <a href="tel:+919000000000" style="color:#F6E2B8">+91 90000 00000</a> · <a href="mailto:hello@semmaiharvest.in" style="color:#F6E2B8">hello@semmaiharvest.in</a></p>
+    </div>
+    <form class="form reveal" id="signup" novalidate>
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" type="text" placeholder="Meena R." autocomplete="name" required />
+      <div class="row">
+        <div>
+          <label for="f-city">Neighbourhood &amp; city</label>
+          <input id="f-city" name="city" type="text" placeholder="Thillai Nagar, Trichy" autocomplete="address-level2" required />
+        </div>
+        <div>
+          <label for="f-box">Start with</label>
+          <select id="f-box" name="box">
+            <option>Milk &amp; curd, daily</option>
+            <option>Pantry box, fortnightly</option>
+            <option>Both</option>
+          </select>
+        </div>
+      </div>
+      <label for="f-mail">Email</label>
+      <input id="f-mail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+      <button class="btn light" type="submit" style="align-self:flex-start;margin-top:.3rem">Join the route</button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+      <p class="fine">Demo form — not wired to a backend yet. No data leaves this page.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ══ footer ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="foot-in">
+    <div>
+      <div class="foot-brand">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>
+          <path d="M20 32c0-7 0-11 0-15" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M20 21c-5-1-8-4-8.5-9 5 .5 8 3.5 8.5 9Z" fill="currentColor" opacity=".85"/>
+          <path d="M20 24c5-1 8-4 8.5-9-5 .5-8 3.5-8.5 9Z" fill="currentColor" opacity=".55"/>
+          <circle cx="20" cy="10" r="2.1" fill="currentColor"/>
+        </svg>
+        <b>Semmai Harvest</b>
+      </div>
+      <p class="blurb">Village-fresh staples from the Cauvery delta, moved by the people who grow them. Thanjavur · Trichy · Kumbakonam.</p>
+    </div>
+    <div>
+      <h4>The story</h4>
+      <ul>
+        <li><a href="#story">Why we exist</a></li>
+        <li><a href="#streams">Three kitchens</a></li>
+        <li><a href="#run">The morning run</a></li>
+        <li><a href="#meaning">What semmai means</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>The pantry</h4>
+      <ul>
+        <li><a href="#pantry">Rice &amp; millets</a></li>
+        <li><a href="#pantry">Dairy &amp; ghee</a></li>
+        <li><a href="#pantry">Oils &amp; jaggery</a></li>
+        <li><a href="#pantry">Pickles &amp; podis</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Reach us</h4>
+      <ul>
+        <li><a href="tel:+919000000000">+91 90000 00000</a></li>
+        <li><a href="mailto:hello@semmaiharvest.in">hello@semmaiharvest.in</a></li>
+        <li><a href="#contact">Open a route in your area</a></li>
+        <li><a href="#contact">Sell your harvest to us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Semmai Harvest · semmaiharvest.in</span>
+    <span class="ta">உழவன் உழவில்லை எனில் உலகில்லை</span>
+    <span>Concept site — sample content throughout.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  /* ── hero story slides ── */
+  var slides = [
+    {
+      eye: 'Chapter One · <span class="ta">நிலம்</span> · the land',
+      ta: 'செம்மை அறுவடை',
+      h: 'Food with <em>a village</em> attached to it.',
+      c: 'Every packet we send out carries a name, a village and an hour. Not a barcode pretending to be a farm.'
+    },
+    {
+      eye: 'Chapter One · <span class="ta">பயணம்</span> · the run',
+      ta: 'விடியல் பயணம்',
+      h: 'Cut at <em>4 a.m.</em> On your table by nine.',
+      c: 'One route, one morning, no warehouse in between. The pack slip prints the hour each item left the field.'
+    },
+    {
+      eye: 'Chapter One · <span class="ta">பங்கு</span> · the share',
+      ta: 'நியாயமான விலை',
+      h: 'Most of what you pay <em>stays in the village.</em>',
+      c: 'We pay a published gate rate on the day of collection — and the young people who run the route earn a share, not a wage.'
+    }
+  ];
+  var h1 = document.getElementById('hero-h1'),
+      eyebrow = document.getElementById('hero-eyebrow'),
+      copy = document.getElementById('hero-copy'),
+      dots = document.getElementById('dots'),
+      i = 0, timer;
+
+  function paint(n) {
+    i = (n + slides.length) % slides.length;
+    var s = slides[i];
+    h1.innerHTML = '<span class="ta">' + s.ta + '</span> ' + s.h;
+    eyebrow.innerHTML = s.eye;
+    copy.textContent = s.c;
+    h1.classList.remove('fade-swap'); copy.classList.remove('fade-swap');
+    void h1.offsetWidth;
+    h1.classList.add('fade-swap'); copy.classList.add('fade-swap');
+    Array.prototype.forEach.call(dots.querySelectorAll('button'), function (b, k) {
+      b.setAttribute('aria-current', k === i ? 'true' : 'false');
+    });
+  }
+  function go(n) { paint(n); restart(); }
+  function restart() {
+    clearInterval(timer);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(function () { paint(i + 1); }, 7000);
+    }
+  }
+  document.getElementById('next').addEventListener('click', function () { go(i + 1); });
+  document.getElementById('prev').addEventListener('click', function () { go(i - 1); });
+  dots.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (b) go(+b.dataset.i);
+  });
+  restart();
+
+  /* ── voices ── */
+  var voices = [
+    { q: 'The milk reaches my kitchen before my daughter is out of bed. I have stopped boiling it twice — there is no need.', w: 'Subscriber · Trichy · sample quote' },
+    { q: 'For thirty years I sold to whoever came to the gate at whatever price he said. Now I know the rate before the lorry arrives.', w: 'Paddy grower · Vallam · sample quote' },
+    { q: 'I finished my diploma and stayed. That was not the plan. The route is mine to grow, so I grew it.', w: 'Route entrepreneur · Orathanadu · sample quote' }
+  ];
+  var qt = document.getElementById('q-text'), qw = document.getElementById('q-who'),
+      qd = document.getElementById('q-dots'), j = 0;
+  function paintQ(n) {
+    j = (n + voices.length) % voices.length;
+    qt.textContent = voices[j].q;
+    qw.textContent = voices[j].w;
+    var fig = document.getElementById('quote');
+    fig.classList.remove('fade-swap'); void fig.offsetWidth; fig.classList.add('fade-swap');
+    Array.prototype.forEach.call(qd.querySelectorAll('button'), function (b, k) {
+      var on = k === j;
+      b.setAttribute('aria-current', on ? 'true' : 'false');
+      b.style.color = on ? 'var(--ink)' : 'var(--ink-3)';
+      b.style.borderTopColor = on ? 'var(--oxide)' : 'var(--line)';
+    });
+  }
+  document.getElementById('q-next').addEventListener('click', function () { paintQ(j + 1); });
+  document.getElementById('q-prev').addEventListener('click', function () { paintQ(j - 1); });
+  qd.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (b) paintQ(+b.dataset.i);
+  });
+
+  /* ── sticky nav hairline ── */
+  var nav = document.getElementById('nav');
+  addEventListener('scroll', function () {
+    nav.classList.toggle('stuck', scrollY > 12);
+  }, { passive: true });
+
+  /* ── reveals + kolam draw (enhancement only) ── */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    document.querySelectorAll('.reveal, [data-kolam]').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal, [data-kolam]').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ── seamless ticker ── */
+  var track = document.getElementById('ticker');
+  track.innerHTML += track.innerHTML;
+
+  /* ── demo form ── */
+  document.getElementById('signup').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var city = document.getElementById('f-city').value.trim();
+    var mail = document.getElementById('f-mail').value.trim();
+    var msg = document.getElementById('form-msg');
+    if (!name || !city || !mail.includes('@')) {
+      msg.textContent = 'Add your name, neighbourhood and a valid email so we can count you toward a route.';
+      return;
+    }
+    msg.textContent = 'Noted, ' + name.split(' ')[0] + '. In the live site this would join the ' + city + ' route list.';
+    this.reset();
+  });
+})();
+</script>
+</body>
+</html>
